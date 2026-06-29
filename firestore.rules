@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/tasks/{taskId} {
+      // Allow read and delete if userId matches our local format
+      allow read, delete: if userId.size() >= 10 && userId.size() <= 40 && userId.matches('user_[a-zA-Z0-9]+');
+
+      // Allow write with robust data type, schema and size validations to prevent malicious DB abuse
+      allow write: if userId.size() >= 10 && userId.size() <= 40 && userId.matches('user_[a-zA-Z0-9]+')
+        && request.resource.data.id == taskId
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 300
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 5000
+        && request.resource.data.estimatedEffort is number
+        && request.resource.data.importance in ['low', 'medium', 'high']
+        && request.resource.data.status in ['not started', 'in progress', 'done']
+        && request.resource.data.category is string
+        && request.resource.data.subtasks is list
+        && request.resource.data.aiPriorityScore is number
+        && request.resource.data.aiReasoning is string
+        && (request.resource.data.scheduledTime == null || request.resource.data.scheduledTime is string)
+        && request.resource.data.createdAt is string;
+    }
+  }
+}

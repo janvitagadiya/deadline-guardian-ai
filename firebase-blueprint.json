@@ -1,0 +1,31 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A single task containing title, status, due dates and subtasks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "estimatedEffort": { "type": "integer" },
+        "importance": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["not started", "in progress", "done"] },
+        "category": { "type": "string", "enum": ["study", "work", "personal", "bills", "interview", "other"] },
+        "subtasks": { "type": "array" },
+        "aiPriorityScore": { "type": "integer" },
+        "aiReasoning": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "dueDate", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "User specific checklist tasks scoped by the anonymous userId"
+    }
+  }
+}

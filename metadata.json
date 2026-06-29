@@ -1,0 +1,6 @@
+{
+  "name": "Deadline Guardian",
+  "description": "An AI-powered productivity companion that proactively helps users finish tasks before deadlines, instead of just sending passive reminders.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
